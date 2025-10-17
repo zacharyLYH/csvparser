@@ -1,0 +1,31 @@
+Title,Genre,Platform,Year,Price,Rating,PlayTime,Developer,Multiplayer
+The Legend of Zelda,Action-Adventure,Switch,2017,59.99,97,50,Nintendo,No
+Elden Ring,Action-RPG,PC,2022,59.99,96,80,FromSoftware,Yes
+God of War,Action-Adventure,PS5,2022,49.99,94,25,Santa Monica,No
+Baldurs Gate 3,RPG,PC,2023,59.99,96,100,Larian Studios,Yes
+Hades,Roguelike,Switch,2020,24.99,93,30,Supergiant Games,No
+Celeste,Platformer,PC,2018,19.99,94,12,Maddy Makes Games,No
+Hollow Knight,Metroidvania,Switch,2017,14.99,90,25,Team Cherry,No
+Stardew Valley,Simulation,PC,2016,14.99,89,95,ConcernedApe,Yes
+The Witcher 3,RPG,PC,2015,39.99,92,150,CD Projekt Red,No
+Red Dead Redemption 2,Action-Adventure,PC,2019,59.99,97,60,Rockstar Games,Yes
+Minecraft,Sandbox,PC,2011,26.95,93,500,Mojang,Yes
+Terraria,Sandbox,PC,2011,9.99,83,80,Re-Logic,Yes
+Portal 2,Puzzle,PC,2011,9.99,95,10,Valve,Yes
+Dark Souls 3,Action-RPG,PC,2016,39.99,89,40,FromSoftware,Yes
+Sekiro,Action-Adventure,PC,2019,59.99,90,30,FromSoftware,No
+Cuphead,Run and Gun,Switch,2017,19.99,86,12,Studio MDHR,Yes
+Dead Cells,Roguelike,Switch,2018,24.99,89,40,Motion Twin,No
+Undertale,RPG,PC,2015,9.99,92,8,Toby Fox,No
+Disco Elysium,RPG,PC,2019,39.99,91,25,ZA/UM,No
+Return of the Obra Dinn,Puzzle,PC,2018,19.99,89,10,Lucas Pope,No
+Outer Wilds,Adventure,PC,2019,24.99,85,15,Mobius Digital,No
+Factorio,Simulation,PC,2020,30.00,90,200,Wube Software,Yes
+Slay the Spire,Roguelike,PC,2019,24.99,89,50,Mega Crit,No
+Into the Breach,Strategy,PC,2018,14.99,90,15,Subset Games,No
+Divinity Original Sin 2,RPG,PC,2017,44.99,93,90,Larian Studios,Yes
+Bloodborne,Action-RPG,PS5,2015,19.99,92,35,FromSoftware,Yes
+Super Mario Odyssey,Platformer,Switch,2017,59.99,97,15,Nintendo,No
+Breath of Fire,Platformer,Switch,2020,59.99,88,25,Nintendo,Yes
+Ghost of Tsushima,Action-Adventure,PS5,2020,49.99,83,30,Sucker Punch,Yes
+Resident Evil Village,Horror,PC,2021,39.99,84,12,Capcom,No
