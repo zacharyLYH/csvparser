@@ -6,20 +6,20 @@ from typing import Optional, Tuple
 def validate_data_not_empty(data: list[list[str]]) -> Optional[str]:
     """
     Validate that data is not empty.
-    
+    Example: If the data is empty, this function should return "Data is empty".
+
     Args:
         data: 2D array containing CSV data
         
     Returns:
         Error message if invalid, None if valid
     """
-    if not data or len(data) == 0:
-        return "Data is empty or invalid"
-    return None
+    pass
 
 def find_column_index(header_name: str, header: list[str]) -> int:
     """
-    Find the column index for a given header name.
+    Find the column index for a given header name. 
+    Example: If we're trying to find the index of "City" in the header ["Name", "Age", "City"], this function should return 2.
     
     Args:
         header_name: Name of the column to find
@@ -28,16 +28,12 @@ def find_column_index(header_name: str, header: list[str]) -> int:
     Returns:
         Column index if found, -1 if not found
     """
-    column_index = -1
-    for i in range(len(header)):
-        if header[i] == header_name:
-            column_index = i
-            break
-    return column_index
+    pass
 
 def build_header_error_message(header_name: str, header: list[str]) -> str:
     """
     Build an error message listing available headers.
+    Example: If we're trying to build an error message for "City" and the header is ["Name", "Age", "City"], this function should return "Header 'City' not found. Available headers: [Name, Age, City]".
     
     Args:
         header_name: The header name that was not found
@@ -46,16 +42,12 @@ def build_header_error_message(header_name: str, header: list[str]) -> str:
     Returns:
         Formatted error message
     """
-    available_headers = ""
-    for i in range(len(header)):
-        if i > 0:
-            available_headers += ", "
-        available_headers += header[i]
-    return f"Header '{header_name}' not found. Available headers: [{available_headers}]"
+    pass
 
 def number_comparison(header_name: str, value: str, operator: str, data: list[list[str]]) -> Tuple[Optional[list[list[str]]], Optional[str]]:
     """
     Filter CSV data by column value using numerical comparison
+    Example: If we're trying to filter the data by the column "Age" with the value "30" and the operator "gt", this function should return the rows where the Age column is greater than 30.
     
     Args:
         header_name (str): Name of the column to filter by
@@ -72,21 +64,17 @@ def number_comparison(header_name: str, value: str, operator: str, data: list[li
     if operator not in ["gte", "gt", "lte", "lt", "eq", "ne"]:
         return None, "Invalid operator. Supported operators: gte, gt, lte, lt, eq, ne"
     
-    # Check if data is empty
-    error = validate_data_not_empty(data)
-    if error:
-        return None, error
+    # TODO: Check if data is empty
+
+    # TODO: Find the column index for the header_name
+    column_index = -1
     
-    header = data[0]
-    
-    # Find the column index for the header_name
-    column_index = find_column_index(header_name, header)
-    
-    # Check if header was found
-    if column_index == -1:
-        return None, build_header_error_message(header_name, header)
-    
-    # Try to convert the comparison value to a number
+    try:
+        float(data[1][column_index])
+    except ValueError:
+        return None, f"Column '{header_name}' does not contain numeric data"
+
+    # Checks value given is a valid number and not text    
     try:
         compare_value = float(value)
     except ValueError:
@@ -94,37 +82,13 @@ def number_comparison(header_name: str, value: str, operator: str, data: list[li
     
     # Filter rows based on operator
     result = []
-    for i in range(1, len(data)):
-        row = data[i]
-        try:
-            row_value = float(row[column_index])
-            match = False
-            
-            if operator == "eq" and row_value == compare_value:
-                match = True
-            elif operator == "ne" and row_value != compare_value:
-                match = True
-            elif operator == "gt" and row_value > compare_value:
-                match = True
-            elif operator == "gte" and row_value >= compare_value:
-                match = True
-            elif operator == "lt" and row_value < compare_value:
-                match = True
-            elif operator == "lte" and row_value <= compare_value:
-                match = True
-            
-            if match:
-                result.append(row)
-        except ValueError:
-            # Skip rows with non-numeric values in the column
-            continue
-    
-    # Return result with no error
+    # TODO: Implement the filtering logic
     return result, None
 
 def string_comparison(header_name: str, value: str, operator: str, data: list[list[str]]) -> Tuple[Optional[list[list[str]]], Optional[str]]:
     """
     Filter CSV data by column value
+    Example: If we're trying to filter the data by the column "Name" with the value "John Doe" and the operator "eq", this function should return the rows where the Name column is equal to "John Doe".
     
     Args:
         header_name (str): Name of the column to filter by
@@ -141,36 +105,23 @@ def string_comparison(header_name: str, value: str, operator: str, data: list[li
     if operator not in ["eq", "ne"]:
         return None, "Invalid operator. Supported operators: eq, ne"
     
-    # Check if data is empty
-    error = validate_data_not_empty(data)
-    if error:
-        return None, error
-    
-    header = data[0]
-    
-    # Find the column index for the header_name
-    column_index = find_column_index(header_name, header)
-    
-    # Check if header was found
-    if column_index == -1:
-        return None, build_header_error_message(header_name, header)
-    
+    # TODO: Check if data is empty
+
+    # TODO: Find the column index for the header_name
+
     # Filter rows based on operator
     result = []
-    for i in range(1, len(data)):
-        row = data[i]
-        if operator == "eq" and row[column_index] == value:
-            result.append(row)
-        elif operator == "ne" and row[column_index] != value:
-            result.append(row)
-    
+
+    # TODO: Implement the filtering logic
+
     # Return result with no error
     return result, None
 
 def get_smallest_or_largest_number_from_header(header_name: str, mode: str, data: list[list[str]]) -> Tuple[Optional[list[str]], Optional[str]]:
     """
     Get the row with the smallest or largest number from a column in the data using bubble sort.
-    
+    Example: If we're trying to get the smallest number from the column "Age" in the data, this function should return the row with the smallest Age value.
+
     Args:
         header_name (str): Name of the column to search
         mode (str): Either "smallest" or "largest"
@@ -185,31 +136,14 @@ def get_smallest_or_largest_number_from_header(header_name: str, mode: str, data
     if mode not in ["smallest", "largest"]:
         return None, "Invalid mode. Supported modes: smallest, largest"
     
-    # Check if data is empty
-    error = validate_data_not_empty(data)
-    if error:
-        return None, error
+    # TODO:Check if data is empty
     
-    header = data[0]
+    # TODO: Find the column index for the header_name
+    column_index = -1
     
-    # Find the column index for the header_name
-    column_index = find_column_index(header_name, header)
-    
-    # Check if header was found
-    if column_index == -1:
-        return None, build_header_error_message(header_name, header)
-    
-    # Check if we have any data rows
-    if len(data) <= 1:
-        return None, f"No data rows found in column '{header_name}'"
-    
-    # Naive check: verify first row has numeric data in the column
-    first_row = data[1]
-    if len(first_row) <= column_index:
-        return None, f"Column '{header_name}' is empty in first data row"
-    
+    # Checks column contains numeric data
     try:
-        float(first_row[column_index])
+        float(data[1][column_index])
     except ValueError:
         return None, f"Column '{header_name}' does not contain numeric data"
     
@@ -223,24 +157,10 @@ def get_smallest_or_largest_number_from_header(header_name: str, mode: str, data
         indices.append(i)
     
     # Use bubble sort to sort indices by their corresponding values
-    n = len(values)
-    for i in range(n):
-        for j in range(0, n - i - 1):
-            if values[j] > values[j + 1]:
-                # Swap values
-                temp_val = values[j]
-                values[j] = values[j + 1]
-                values[j + 1] = temp_val
-                # Swap corresponding indices
-                temp_idx = indices[j]
-                indices[j] = indices[j + 1]
-                indices[j + 1] = temp_idx
+    # TODO: Implement the sorting logic using bubble sort
     
     # Return the row at the appropriate index based on mode
-    if mode == "smallest":
-        return data[indices[0]], None
-    else:  # mode == "largest"
-        return data[indices[n - 1]], None
+    pass
 
 def get_numeric_statistics_from_header(header_name: str, mode: str, data: list[list[str]]) -> Tuple[Optional[float], Optional[str]]:
     """
@@ -260,49 +180,19 @@ def get_numeric_statistics_from_header(header_name: str, mode: str, data: list[l
     if mode not in ["sum", "avg"]:
         return None, "Invalid mode. Supported modes: sum, avg"
     
-    # Check if data is empty
-    error = validate_data_not_empty(data)
-    if error:
-        return None, error
+    # TODO: Check if data is empty
+
+    # TODO: Find the column index for the header_name
+    column_index = -1
     
-    header = data[0]
-    
-    # Find the column index for the header_name
-    column_index = find_column_index(header_name, header)
-    
-    # Check if header was found
-    if column_index == -1:
-        return None, build_header_error_message(header_name, header)
-    
-    # Check if we have any data rows
-    if len(data) <= 1:
-        return None, f"No data rows found in column '{header_name}'"
-    
-    # Naive check: verify first row has numeric data in the column
-    first_row = data[1]
-    if len(first_row) <= column_index:
-        return None, f"Column '{header_name}' is empty in first data row"
-    
+    # Checks column contains numeric data
     try:
-        float(first_row[column_index])
+        float(data[1][column_index])
     except ValueError:
         return None, f"Column '{header_name}' does not contain numeric data"
     
-    # Calculate sum
-    total = 0.0
-    count = 0
-    for i in range(1, len(data)):
-        row = data[i]
-        num = float(row[column_index])
-        total = total + num
-        count = count + 1
-    
-    # Return result based on mode
-    if mode == "sum":
-        return total, None
-    else:  # mode == "avg"
-        avg = total / count
-        return avg, None
+    # TODO: Implement the sum and avg logic
+    pass
 
 def parse_csv(filename: str) -> list[list[str]]:
     """
